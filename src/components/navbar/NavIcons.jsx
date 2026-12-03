@@ -33,7 +33,7 @@ export default function NavIcons({ showUser = false }) {
   const user = useSelector((state) => state.auth?.user);
 
   return (
-    <div className="flex items-center gap-5">
+    <div className="flex items-center gap-3 sm:gap-5">
       {/* Wishlist */}
       <Link href="/wishlist" aria-label="Wishlist" className="relative">
         <svg {...iconProps}>

@@ -17,8 +17,8 @@ export default function ProductCard({ product, className = "" }) {
   const salePrice = product.price * (1 - product.discountPercentage / 100);
 
   return (
-    <div className={className}>
-      <div className="group relative flex h-[250px] items-center justify-center overflow-hidden rounded bg-[#F5F5F5]">
+    <div className={`w-[270px] ${className}`}>
+      <div className="group relative flex h-[250px] w-[270px] items-center justify-center overflow-hidden rounded bg-[#F5F5F5]">
         {/* Discount badge */}
         <span className="absolute left-3 top-3 rounded bg-[#DB4444] px-3 py-1 text-xs text-white">
           -{discount}%

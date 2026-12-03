@@ -5,9 +5,9 @@ export default function TopHeader() {
         {/* spacer so the text stays centered */}
         <div className="hidden w-24 md:block" />
 
-        <p className="flex-1 text-center">
+        <p className="flex-1 text-center text-xs sm:text-sm">
           Summer Sale For All Swim Suits And Free Express Delivery - OFF 50%!{" "}
-          <a href="#" className="ml-2 font-semibold underline">
+          <a href="#" className="ml-1 whitespace-nowrap font-semibold underline sm:ml-2">
             ShopNow
           </a>
         </p>

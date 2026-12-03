@@ -11,7 +11,7 @@ const LIMIT_OPTIONS = [8, 16, 24];
 /* Loading-er somoy dekhabe */
 function SkeletonCard() {
   return (
-    <div className="animate-pulse">
+    <div className="w-[270px] animate-pulse">
       <div className="h-[250px] w-[270px] rounded bg-[#F5F5F5]" />
       <div className="mt-4 h-4 w-3/4 rounded bg-[#F5F5F5]" />
       <div className="mt-3 h-4 w-1/3 rounded bg-[#F5F5F5]" />

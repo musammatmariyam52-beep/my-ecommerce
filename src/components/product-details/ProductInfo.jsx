@@ -1,9 +1,44 @@
 'use client';
 import { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useRouter } from 'next/navigation';
+// ⚠️ আপনার প্রজেক্টের ফোল্ডার অনুযায়ী নিচের ২টি ইম্পোর্ট পাথ ঠিক করে নেবেন
+import { addToCart } from '@/redux/cartSlice'; 
+import { toggleWishlist } from '@/redux/wishlistSlice'; 
 
 export default function ProductInfo({ product }) {
   const [quantity, setQuantity] = useState(1);
   const [size, setSize] = useState('M');
+
+  const dispatch = useDispatch();
+  const router = useRouter();
+
+  // Wishlist-এ এই প্রোডাক্টটি আগে থেকেই আছে কিনা তা চেক করা
+  const wishlistItems = useSelector((state) => state.wishlist?.items || []);
+  const isWishlisted = wishlistItems.some((item) => item.id === product?.id);
+
+  // ১. Buy Now বাটনের ফাংশন
+  const handleBuyNow = () => {
+    if (!product) return;
+
+    // সিলেক্ট করা quantity এবং size সহ কার্টে পাঠানো হচ্ছে
+    dispatch(
+      addToCart({
+        ...product,
+        quantity: quantity,
+        selectedSize: size,
+      })
+    );
+
+    // কার্ট পেজে রিডাইরেক্ট করবে (চাইলে '/checkout' দিতে পারেন)
+    router.push('/cart');
+  };
+
+  // ২. Wishlist (♡) বাটনের ফাংশন
+  const handleWishlist = () => {
+    if (!product) return;
+    dispatch(toggleWishlist(product));
+  };
 
   return (
     <div className="lg:col-span-5 lg:pl-4">
@@ -25,8 +60,8 @@ export default function ProductInfo({ product }) {
             <button
               key={s}
               onClick={() => setSize(s)}
-              className={`w-8 h-8 rounded text-xs border ${
-                size === s ? 'bg-[#DB4444] text-white border-[#DB4444]' : 'border-gray-400'
+              className={`w-8 h-8 rounded text-xs border cursor-pointer transition ${
+                size === s ? 'bg-[#DB4444] text-white border-[#DB4444]' : 'border-gray-400 hover:border-black'
               }`}
             >
               {s}
@@ -38,12 +73,41 @@ export default function ProductInfo({ product }) {
       {/* Quantity & Buy Now */}
       <div className="flex items-center gap-4 mb-6">
         <div className="flex border border-gray-400 rounded">
-          <button onClick={() => setQuantity(q => (q > 1 ? q - 1 : 1))} className="w-10 h-11 text-xl">-</button>
+          <button 
+            onClick={() => setQuantity(q => (q > 1 ? q - 1 : 1))} 
+            className="w-10 h-11 text-xl cursor-pointer hover:bg-gray-100"
+          >
+            -
+          </button>
           <span className="w-12 flex items-center justify-center font-medium">{quantity}</span>
-          <button onClick={() => setQuantity(q => q + 1)} className="w-10 h-11 text-xl bg-[#DB4444] text-white">+</button>
+          <button 
+            onClick={() => setQuantity(q => (q < product.stock ? q + 1 : q))} 
+            className="w-10 h-11 text-xl bg-[#DB4444] text-white cursor-pointer hover:bg-[#c03939]"
+          >
+            +
+          </button>
         </div>
-        <button className="flex-1 h-11 bg-[#DB4444] text-white rounded font-medium">Buy Now</button>
-        <button className="w-11 h-11 border border-gray-400 rounded">♡</button>
+
+        {/* Active Buy Now Button */}
+        <button 
+          onClick={handleBuyNow}
+          className="flex-1 h-11 bg-[#DB4444] hover:bg-[#c03939] transition text-white rounded font-medium cursor-pointer"
+        >
+          Buy Now
+        </button>
+
+        {/* Active Wishlist Button */}
+        <button 
+          onClick={handleWishlist}
+          className={`w-11 h-11 border rounded text-xl flex items-center justify-center transition cursor-pointer ${
+            isWishlisted 
+              ? 'bg-[#DB4444] text-white border-[#DB4444]' 
+              : 'border-gray-400 hover:border-black'
+          }`}
+          title={isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'}
+        >
+          {isWishlisted ? '♥' : '♡'}
+        </button>
       </div>
 
       {/* Delivery Info */}

@@ -9,6 +9,7 @@ export default function AuthLayout({ children }) {
           src="/Images/signup-image.jpg"
           alt="Shopping cart with a phone and shopping bags"
           fill
+           sizes="(max-width: 768px) 100vw, 50vw"
           priority
           className="object-cover"
         />

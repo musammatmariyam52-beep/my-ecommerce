@@ -208,7 +208,7 @@ export default function Footer() {
             <circle cx="12" cy="12" r="10" />
             <path d="M14.8 9.2a3.5 3.5 0 1 0 0 5.6" />
           </svg>
-          Copyright Rimel 2022. All right reserved
+          Copyright 2026. All right reserved
         </p>
       </div>
     </footer>
